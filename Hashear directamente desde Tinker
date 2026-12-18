@@ -1,0 +1,31 @@
+
+-- Hashear directamente desde Tinker
+
+php artisan tinker
+
+use Illuminate\Support\Facades\Hash;
+
+Hash::make('Reportes_ATM');
+
+-- Resultado esperado:
+\$2y\$12\$bvpNOFuuNYUh1uE8HD8tE./zcjPgjjtWivq1T3W4rolAYdTHqac6i
+
+
+3. Guardar directamente el hash en Oracle
+
+use Illuminate\Support\Facades\DB;
+
+DB::connection('oracle')->table('ATC_STAFF')->where('USUARIORED', 'ivdelgadoga')->update(['CONTRASENIA' => Hash::make('Reportes_ATM')]);
+
+4. Comprobar que funciona
+
+-- Obtener los datos del usuario
+$usuario = DB::connection('oracle')->table('ATC_STAFF')->where('USUARIORED', 'ivdelgadoga')->first();
+
+Después verifica la contraseña:
+
+Hash::check('Reportes_ATM', $usuario->contrasenia);
+
+True
+
+exit
