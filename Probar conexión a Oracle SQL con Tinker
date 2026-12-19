@@ -1,0 +1,33 @@
+Probar conexión a Oracle SQL con Tinker
+
+Configurar 
+
+.env
+
+config/database.php
+
+Tener instalada la librería laravel-oci8
+
+composer require yajra/laravel-oci8
+
+Comprobar la conexión
+
+DB::connection('oracle')->getPdo();
+
+-- Consultar la versión de Oracle
+
+DB::connection('oracle')->select('SELECT * FROM v$VERSION');
+
+DB::connection('oracle')->select('SELECT SYSDATE AS FECHA FROM DUAL');
+
+-- Comprobar el usuario conectado
+
+DB::connection('oracle')->select('SELECT USER AS USUARIO FROM DUAL');
+
+-- Consultar una tabla en específico
+
+DB::connection('oracle)->table('ATC_STAFF')->select('*')->get();
+
+-- Consultar la información de un registro en específico
+
+DB::conection('oracle')->table('ATC_STAFF')->where('USUARIORED', 'ivdelgadoga')->get();
